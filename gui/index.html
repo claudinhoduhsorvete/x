@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+ 
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sistema de Chamado</title>
+   <link rel="icon" href="imagem/logo.jpg">
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Sistema de Chamados </h1>
+      <div class="actions">
+        <button id="btn-admin" class="small ghost">Painel Admin</button>
+       <!--<button id="btn-export" class="small">Exportar JSON</button>-->
+       <!-- <button id="btn-import" class="small ghost">Importar JSON</button>-->
+      </div>
+    </header>
+
+    <div class="card">
+      <form id="ticket-form">
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div style="flex:1">
+            <div style="display:flex;gap:12px;margin-bottom:10px">
+              <div style="flex:1">
+                <label for="title">Título</label>
+                <input id="title" class="input" required />
+              </div>
+              <div style="width:160px">
+                <label for="category">Categoria</label>
+                <select id="category" class="input">
+                  <option>Suporte</option>
+                  <option>Manutenção</option>
+                  <option>TI</option>
+                  <option>Outros</option>
+                </select>
+              </div>
+              <div style="width:140px">
+                <label for="priority">Unidade</label>
+                <select id="priority" class="input">
+                  <option>EC Pina</option>
+                  <option>EC Boa vista</option>
+                  <option>EC Olina</option>
+                  <option>EC Carpina</option>
+                  <option>EC Vitoria</option>
+                  <option>EC Caruaru</option>
+                  <option>EC Garanhuns</option>
+                  <option>EC Salgueiro</option>
+                  <option>EC Petrolina</option>
+                </select>
+              </div>
+            </div>
+
+            <label for="description">Descrição</label>
+            <textarea id="description"></textarea>
+
+            <div style="display:flex;gap:12px;margin-top:10px;align-items:center">
+              <div style="flex:1">
+                <label for="email">Seu e-mail</label>
+                <input id="email" class="input" type="email" placeholder="seu@email.com" />
+              </div>
+
+              <div style="width:260px">
+                <label for="attachment">Anexo (opcional)</label>
+                <input id="attachment" type="file" class="input" />
+              </div>
+            </div>
+
+            <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+              <button type="submit">Abrir Chamado</button>
+              <button type="button" id="btn-reset" class="ghost small">Limpar</button>
+            </div>
+          </div>
+
+          <aside style="width:280px" class="right-panel">
+            <div class="card" style="padding:12px">
+              <strong>Filtro rápido</strong>
+              <div class="controls" style="margin-top:8px">
+                <select id="filter-status" class="input small">
+                  <option value="all">Todos</option>
+                  <option value="open">Aberto</option>
+                  <option value="pending">Pendente</option>
+                  <option value="closed">Fechado</option>
+                </select>
+                <input id="search" placeholder="buscar título..." class="input small" />
+              </div>
+              <div style="margin-top:10px;font-size:13px;color:var(--muted)">Chamados salvos no navegador (localStorage). Para produção, conecte a um backend.</div>
+            </div>
+
+            <div class="card" style="padding:12px">
+              <strong>Como integrar</strong>
+              <div style="font-size:13px;color:var(--muted);margin-top:8px">Troque as funções save/load por fetch() para seus endpoints Flask. Veja o README embutido no código.</div>
+            </div>
+          </aside>
+        </div>
+      </form>
+
+      <div class="grid">
+        <section>
+          <h3 style="margin:12px 0 6px 0">Chamados</h3>
+          <div class="tickets-list card" id="tickets-list"></div>
+        </section>
+
+        <aside>
+          <div class="card">
+            <strong>Detalhes do sistema</strong>
+            <div style="margin-top:8px;font-size:13px;color:var(--muted)">
+              Demo front-end: armazenamento local, anexos em base64, painel admin simulado.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <footer> Exemplo de sistema de chamados (sem backend)</footer>
+
+    <!-- Modal Admin -->
+    <div id="modal" class="modal-backdrop">
+      <div class="modal card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong>Painel Admin</strong>
+          <button id="close-modal" class="ghost small">Fechar</button>
+        </div>
+
+        <div id="admin-login" style="display:none">
+  <h3>Login Admin</h3>
+  <label>Usuário</label>
+  <input id="admin-user" class="input" type="text" placeholder="admin1 ou admin2">
+  <label>Senha</label>
+  <input id="admin-pass" class="input" type="password" placeholder="Digite a senha">
+  <div style="margin-top:10px">
+    <button id="btn-login">Entrar</button>
+    <button id="btn-cancel" class="ghost">Cancelar</button>
+  </div>
+</div>
+
+
+        <div id="admin-panel" style="display:none;margin-top:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-size:13px;color:var(--muted)">Logado como admin (demo)</div>
+            </div>
+            <div>
+              <button id="btn-logout" class="ghost small">Logout</button>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <strong>Gerenciar Chamados</strong>
+            <div style="margin-top:8px;font-size:13px;color:var(--muted)">Clique em um chamado na lista para visualizar e editar status/resposta.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="abrirticket.js"></script>
+</body>
+</html>
